@@ -102,6 +102,27 @@ export default defineType({
       strList('times', 'Time options', 'The choices in step 2.'),
     ]),
 
+    section('instagram', 'Instagram feed', 'Latest Instagram posts, synced automatically. Sits above the "Find your treatment" section. The connection (access token) is set up in Vercel, not here.', [
+      defineField({
+        name: 'enabled',
+        title: 'Show this section',
+        type: 'boolean',
+        initialValue: true,
+        description: 'Switch off to hide the whole Instagram section.',
+      }),
+      str('heading', 'Heading', EMPTY),
+      txt('intro', 'Intro text', 2, EMPTY),
+      str('handle', 'Instagram handle', 'Without the @, e.g. doc_areeb_. ' + EMPTY),
+      str('profileUrl', 'Profile link (optional)', 'Full link to the Instagram profile. If empty, it is built from the handle.'),
+      defineField({
+        name: 'count',
+        title: 'Number of posts to show',
+        type: 'number',
+        initialValue: 8,
+        options: { list: [{ title: '6 posts', value: 6 }, { title: '8 posts', value: 8 }] },
+      }),
+    ]),
+
     list(
       'trustPillars',
       'Trust pillars (three cards)',
