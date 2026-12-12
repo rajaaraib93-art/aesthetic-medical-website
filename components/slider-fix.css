@@ -8,8 +8,20 @@
 .vr-wall .vr-swiper .vr-slide { width:200px; }
 .tr-swiper .tr-slide { width:300px; height:auto; }
 
+/*
+ * Tile text overlap fix.
+ * The "Coming soon" pill (.vr-soon) was wider than the 70px reserved for it beside the title,
+ * so on narrow tiles the two collided. The pill now sits above the title on its own line,
+ * and the title uses the full tile width. Two-class selectors beat the single-class rules in globals.css.
+ */
+.vr-swiper .vr-title { left:16px; right:16px; bottom:16px; }
+.vr-swiper .vr-soon  { left:16px; right:auto; bottom:48px; }
+
 @media (max-width: 640px) {
   .vr-swiper .vr-slide { width:190px; }
   .vr-wall .vr-swiper .vr-slide { width:170px; }
   .tr-swiper .tr-slide { width:270px; }
+
+  .vr-swiper .vr-title { left:14px; right:14px; bottom:14px; }
+  .vr-swiper .vr-soon  { left:14px; bottom:46px; }
 }
