@@ -91,6 +91,16 @@ export function resolveHome(cms: any, doctorsCms: any[]) {
       times: strs(c.wizard?.times, base.wizard.times),
     },
 
+    instagram: {
+      // On unless the switch in Sanity is explicitly turned off.
+      enabled: c.instagram?.enabled !== false,
+      heading: s(c.instagram?.heading, 'Follow us on Instagram'),
+      intro: s(c.instagram?.intro, 'Recent results, treatments and moments from the clinic.'),
+      handle: s(c.instagram?.handle, 'doc_areeb_').replace(/^@/, ''),
+      profileUrl: s(c.instagram?.profileUrl, ''),
+      count: c.instagram?.count === 6 ? 6 : 8,
+    },
+
     trustPillars:
       Array.isArray(c.trustPillars) && c.trustPillars.length
         ? c.trustPillars.map((p: any) => ({ title: s(p?.title, ''), text: s(p?.text, '') })).filter((p: any) => p.title)
