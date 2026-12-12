@@ -56,6 +56,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     finder { eyebrow, heading, intro },
     allServices { eyebrow, heading, intro },
     wizard { eyebrow, heading, intro, points, interests, times },
+    instagram { enabled, heading, intro, handle, profileUrl, count },
     trustPillars[] { title, text },
     journey {
       eyebrow, heading,
