@@ -10,6 +10,7 @@ import { DoctorSection } from '@/components/DoctorSection'
 import { ExperienceBand } from '@/components/ExperienceBand'
 import { FaqAccordion } from '@/components/FaqAccordion'
 import { HeroMotion } from '@/components/HeroMotion'
+import InstagramFeed from '@/components/InstagramFeed'
 import { JourneyStory } from '@/components/JourneyStory'
 import { MagneticLink } from '@/components/MagneticLink'
 import { MensHealth } from '@/components/MensHealth'
@@ -117,6 +118,9 @@ export default async function Home() {
           </Reveal>
         </div>
       </section>
+
+      {/* INSTAGRAM FEED (auto-synced; settings in Sanity > Homepage > Instagram feed) */}
+      <InstagramFeed settings={home.instagram} />
 
       {/* FIND YOUR TREATMENT */}
       <section className="section" id="services" style={{ background: 'var(--soft)' }}>
