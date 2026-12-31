@@ -52,7 +52,31 @@ export function resolveHome(cms: any, doctorsCms: any[]) {
       }))
     : defaultSteps
 
-  const consentOk = c.beforeAfter?.consentConfirmed === true
+  // Before/after pairs: pair 1 (original fields) + up to 3 more. Only pairs with consent ticked and both photos are shown.
+  const rawPairs: { before?: string; after?: string; caption?: string; ok: boolean }[] = [
+    {
+      before: c.beforeAfter?.beforeUrl,
+      after: c.beforeAfter?.afterUrl,
+      caption: c.beforeAfter?.caption,
+      ok: c.beforeAfter?.consentConfirmed === true,
+    },
+    ...(Array.isArray(c.beforeAfter?.morePairs)
+      ? c.beforeAfter.morePairs.map((p: any) => ({
+          before: p?.beforeUrl,
+          after: p?.afterUrl,
+          caption: p?.caption,
+          ok: p?.consent === true,
+        }))
+      : []),
+  ]
+  const livePairs = rawPairs
+    .filter((p) => p.ok && p.before && p.after)
+    .slice(0, 4)
+    .map((p) => ({ before: withSize(p.before, 900), after: withSize(p.after, 900), caption: s(p.caption, '') }))
+  // With no consented pairs yet, show four labelled placeholders so the layout is visible.
+  const pairs: { before?: string; after?: string; caption: string }[] = livePairs.length
+    ? livePairs
+    : [0, 1, 2, 3].map(() => ({ before: undefined, after: undefined, caption: '' }))
 
   return {
     announcement: typeof c.announcement === 'string' && c.announcement.trim() ? c.announcement.trim() : undefined,
@@ -135,9 +159,8 @@ export function resolveHome(cms: any, doctorsCms: any[]) {
       heading: s(c.beforeAfter?.heading, base.beforeAfter.heading),
       intro: s(c.beforeAfter?.intro, base.beforeAfter.intro),
       note: s(c.beforeAfter?.note, base.beforeAfter.note),
-      // Photos are only shown once written patient consent is confirmed in Sanity.
-      before: consentOk ? withSize(c.beforeAfter?.beforeUrl, 1600) : undefined,
-      after: consentOk ? withSize(c.beforeAfter?.afterUrl, 1600) : undefined,
+      // Pairs are only shown once written patient consent is confirmed in Sanity.
+      pairs,
     },
 
     experience: {
