@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { Instrument_Sans } from 'next/font/google'
 import './globals.css'
 import { SiteHeader } from '@/components/SiteHeader'
 import { SiteFooter } from '@/components/SiteFooter'
@@ -8,6 +9,9 @@ import { SmoothScroll } from '@/components/SmoothScroll'
 import { getServices, groupByCategory, toNavServices } from '@/lib/services'
 import { getHomePage } from '@/sanity/lib/homePage'
 import { getSiteSettings } from '@/sanity/lib/settings'
+
+// Font used on the doctor cards (matches the reference design). Exposed as the CSS variable --font-instrument.
+const instrumentSans = Instrument_Sans({ subsets: ['latin'], variable: '--font-instrument', display: 'swap' })
 
 export async function generateMetadata(): Promise<Metadata> {
   const settings = await getSiteSettings()
@@ -36,7 +40,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
   const groups = groupByCategory(navServices)
   const home = await getHomePage()
   return (
-    <html lang="en">
+    <html lang="en" className={instrumentSans.variable}>
       <body>
         <HideOnStudio><SmoothScroll /></HideOnStudio>
         <div className="site-shell">
