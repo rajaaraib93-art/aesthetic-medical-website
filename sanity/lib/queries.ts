@@ -68,8 +68,9 @@ export const HOME_PAGE_QUERY = defineQuery(`
       items[] { title, tag, "videoSrc": coalesce(video.asset->url, videoUrl), "poster": poster.asset->url }
     },
     beforeAfter {
-      eyebrow, heading, intro, note, consentConfirmed,
-      "beforeUrl": before.asset->url, "afterUrl": after.asset->url
+      eyebrow, heading, intro, note, consentConfirmed, caption,
+      "beforeUrl": before.asset->url, "afterUrl": after.asset->url,
+      morePairs[] { "caption": title, consent, "beforeUrl": before.asset->url, "afterUrl": after.asset->url }
     },
     experience { eyebrow, headingStart, headingEmphasis, text, primaryLabel, primaryHref, secondaryLabel, secondaryHref },
     doctors { eyebrow, heading },
