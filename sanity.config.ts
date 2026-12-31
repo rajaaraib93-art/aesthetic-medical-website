@@ -5,7 +5,7 @@ import { projectId, dataset } from './sanity/env'
 
 // Documents that exist exactly once. They get a fixed entry in the sidebar and
 // cannot be duplicated or deleted from the Studio.
-const SINGLETONS = ['homePage']
+const SINGLETONS = ['homePage', 'mensWellnessPage']
 
 export default defineConfig({
   basePath: '/studio',
@@ -23,6 +23,10 @@ export default defineConfig({
               .title('Homepage')
               .id('homePage')
               .child(S.document().schemaType('homePage').documentId('homePage').title('Homepage')),
+            S.listItem()
+              .title("Men's Wellness page")
+              .id('mensWellnessPage')
+              .child(S.document().schemaType('mensWellnessPage').documentId('mensWellnessPage').title("Men's Wellness page")),
             S.divider(),
             ...S.documentTypeListItems().filter((item) => !SINGLETONS.includes(item.getId() ?? '')),
           ]),
