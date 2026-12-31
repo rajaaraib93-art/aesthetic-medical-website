@@ -40,7 +40,7 @@ export const FAQS_QUERY = defineQuery(`
 
 export const HOME_DOCTORS_QUERY = defineQuery(`
   *[_type == "doctor" && active == true] | order(order asc) {
-    _id, name, role, initials, "imageUrl": image.asset->url
+    _id, name, role, qualifications, initials, "imageUrl": image.asset->url
   }
 `)
 
