@@ -137,10 +137,10 @@ export const doctors = {
   eyebrow: 'Your doctors',
   heading: 'Meet the people behind your care',
   items: [
-    { name: '[Doctor name]', title: '[Qualification / role]', initials: 'Dr', href: '/about' },
-    { name: '[Doctor name]', title: '[Qualification / role]', initials: 'Dr', href: '/about' },
-    { name: '[Doctor name]', title: '[Qualification / role]', initials: 'Dr', href: '/about' },
-    { name: '[Doctor name]', title: '[Qualification / role]', initials: 'Dr', href: '/about' },
+    { name: '[Doctor name]', role: '[Role]', qualifications: '[Qualifications]', initials: 'Dr' },
+    { name: '[Doctor name]', role: '[Role]', qualifications: '[Qualifications]', initials: 'Dr' },
+    { name: '[Doctor name]', role: '[Role]', qualifications: '[Qualifications]', initials: 'Dr' },
+    { name: '[Doctor name]', role: '[Role]', qualifications: '[Qualifications]', initials: 'Dr' },
   ],
 }
 
