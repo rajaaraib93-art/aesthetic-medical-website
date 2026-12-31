@@ -139,6 +139,8 @@ export const doctors = {
   items: [
     { name: '[Doctor name]', title: '[Qualification / role]', initials: 'Dr', href: '/about' },
     { name: '[Doctor name]', title: '[Qualification / role]', initials: 'Dr', href: '/about' },
+    { name: '[Doctor name]', title: '[Qualification / role]', initials: 'Dr', href: '/about' },
+    { name: '[Doctor name]', title: '[Qualification / role]', initials: 'Dr', href: '/about' },
   ],
 }
 
