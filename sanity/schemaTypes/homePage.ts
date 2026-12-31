@@ -81,6 +81,15 @@ export default defineType({
       str('scrollLabel', 'Scroll hint text', EMPTY),
     ]),
 
+    section('mensHealth', "Men's Wellness feature (just below the hero)", "Two-part block: image on the left, heading, text and button on the right. The button opens the Men's Wellness page.", [
+      str('eyebrow', 'Small heading'),
+      img('image', 'Feature image', 'Left half. Portrait or square, at least 900 px wide.'),
+      strList('lines', 'Heading lines', 'Each line is shown on its own row, e.g. "Confidential."'),
+      txt('text', 'Supporting text'),
+      str('ctaLabel', 'Button label'),
+      str('ctaHref', 'Button link', 'Leave empty to open /mens-health.'),
+    ]),
+
     section('finder', '"Find your treatment" section', 'Heading above the category filter.', [
       str('eyebrow', 'Small heading'),
       str('heading', 'Heading'),
@@ -215,13 +224,6 @@ export default defineType({
       str('heading', 'Heading'),
     ]),
 
-    section('mensHealth', "Men's Health feature", 'The dark, full-width feature section.', [
-      str('eyebrow', 'Small heading'),
-      strList('lines', 'Big statement lines', 'Each line is shown on its own row, e.g. "Confidential."'),
-      txt('text', 'Supporting text'),
-      str('ctaLabel', 'Button label'),
-      str('ctaHref', 'Button link', 'A page on this site, e.g. /services'),
-    ]),
 
     section('clientStories', 'Client stories (written testimonials)', 'Heading above the testimonials. The testimonials themselves are the "Testimonial" entries.', [
       str('eyebrow', 'Small heading'),
