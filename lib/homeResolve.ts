@@ -161,9 +161,9 @@ export function resolveHome(cms: any, doctorsCms: any[]) {
       items: doctorsCms.length
         ? doctorsCms.map((d: any) => ({
             name: s(d?.name, ''),
-            title: s(d?.role, ''),
+            role: s(d?.role, ''),
+            qualifications: s(d?.qualifications, ''),
             initials: s(d?.initials, 'Dr'),
-            href: '/about',
             image: withSize(d?.imageUrl, 800),
           }))
         : base.doctors.items,
