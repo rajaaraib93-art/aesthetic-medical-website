@@ -150,7 +150,14 @@ export default async function Home() {
         <div className="container">
           <Reveal className="section-head"><div><div className="kicker">{home.beforeAfter.eyebrow}</div><h2>{home.beforeAfter.heading}</h2></div><p>{home.beforeAfter.intro}</p></Reveal>
           <Reveal>
-            <BeforeAfterSlider before={home.beforeAfter.before} after={home.beforeAfter.after} />
+            <div className="ba-grid">
+              {home.beforeAfter.pairs.map((p: { before?: string; after?: string; caption: string }, i: number) => (
+                <figure className="ba-item" key={i}>
+                  <BeforeAfterSlider before={p.before} after={p.after} alt={p.caption || `Before and after comparison ${i + 1}`} />
+                  {p.caption && <figcaption className="ba-caption">{p.caption}</figcaption>}
+                </figure>
+              ))}
+            </div>
             <p className="muted" style={{ fontSize: 13, marginTop: 14 }}>{home.beforeAfter.note}</p>
           </Reveal>
         </div>
