@@ -200,6 +200,8 @@ export function resolveHome(cms: any, doctorsCms: any[]) {
         label: s(c.mensHealth?.ctaLabel, base.mensHealth.cta.label),
         href: s(c.mensHealth?.ctaHref, base.mensHealth.cta.href),
       },
+      imageUrl: withSize(c.mensHealth?.imageUrl, 1000),
+      imageAlt: s(c.mensHealth?.imageAlt, ''),
     },
 
     clientStories: {
