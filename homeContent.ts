@@ -145,10 +145,10 @@ export const doctors = {
 }
 
 export const mensHealth = {
-  eyebrow: "Men's Health",
+  eyebrow: "Men's Wellness",
   lines: ['Confidential.', 'Evidence-led.', 'Doctor-led.'],
   text: 'Care for men, planned privately by a doctor and based on evidence.',
-  cta: { label: "Explore Men's Health", href: '/services' },
+  cta: { label: "Explore Men's Wellness", href: '/mens-health' },
 }
 
 export const finalCta = {
