@@ -30,7 +30,7 @@ export default async function MensCategoryPage({ params }: Props) {
     .filter(Boolean)
   const highlights: string[] = (cat.highlights ?? []).filter((h: unknown): h is string => typeof h === 'string' && h.trim() !== '')
   const steps: { title: string; text: string }[] = Array.isArray(cat.steps) && cat.steps.length
-    ? cat.steps.map((x: any) => ({ title: String(x?.title ?? ''), text: String(x?.text ?? '') })).filter((x) => x.title)
+    ? cat.steps.map((x: any) => ({ title: String(x?.title ?? ''), text: String(x?.text ?? '') })).filter((x: { title: string; text: string }) => x.title)
     : hub.steps
   const faqs = (cat.faqs ?? [])
     .map((x: any, i: number) => ({ _id: `cat-faq-${i}`, question: String(x?.question ?? ''), answer: String(x?.answer ?? '') }))
