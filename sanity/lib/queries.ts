@@ -74,7 +74,7 @@ export const HOME_PAGE_QUERY = defineQuery(`
     },
     experience { eyebrow, headingStart, headingEmphasis, text, primaryLabel, primaryHref, secondaryLabel, secondaryHref },
     doctors { eyebrow, heading },
-    mensHealth { eyebrow, lines, text, ctaLabel, ctaHref },
+    mensHealth { eyebrow, lines, text, ctaLabel, ctaHref, "imageUrl": image.asset->url, "imageAlt": image.alt },
     clientStories { eyebrow, heading, intro },
     resultVideos {
       eyebrow, heading, intro,
@@ -83,5 +83,34 @@ export const HOME_PAGE_QUERY = defineQuery(`
     location { eyebrow, heading, address, "imageUrl": image.asset->url, "imageAlt": image.alt },
     faq { eyebrow, heading },
     finalCta { lines, button, location }
+  }
+`)
+
+export const MENS_HUB_QUERY = defineQuery(`
+  *[_type == "mensWellnessPage"][0] {
+    eyebrow, heading, intro, "imageUrl": image.asset->url, "imageAlt": image.alt,
+    privacyTitle, privacyText, categoriesHeading, categoriesIntro,
+    stepsHeading, steps[] { title, text },
+    faqHeading, faqs[] { question, answer },
+    gate { heading, text, confirmLabel, leaveLabel },
+    ctaHeading, ctaText, ctaButton
+  }
+`)
+
+export const MENS_CATEGORIES_QUERY = defineQuery(`
+  *[_type == "mensCategory" && active != false && defined(slug.current)] | order(order asc) {
+    _id, title, "slug": slug.current, short,
+    "imageUrl": image.asset->url, "imageAlt": image.alt
+  }
+`)
+
+export const MENS_CATEGORY_QUERY = defineQuery(`
+  *[_type == "mensCategory" && slug.current == $slug && active != false][0] {
+    _id, title, "slug": slug.current, short, body, highlights,
+    "imageUrl": image.asset->url, "imageAlt": image.alt,
+    steps[] { title, text },
+    faqs[] { question, answer },
+    galleryHeading, galleryIntro,
+    gallery[] { caption, consent, "beforeUrl": before.asset->url, "afterUrl": after.asset->url }
   }
 `)
