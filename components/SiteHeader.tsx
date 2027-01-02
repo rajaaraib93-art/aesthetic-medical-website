@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, MotionConfig, motion } from 'motion/react'
 import { telHref } from '@/lib/contactLinks'
 import type { NavService } from '@/lib/services'
+import './mens-wellness.css'
 
 type Group = { category: string; items: NavService[] }
 type Props = { siteName?: string; phone?: string | null; groups?: Group[]; announcement?: string }
@@ -114,6 +115,7 @@ export function SiteHeader({ siteName = 'IARM', phone, groups = [], announcement
             ) : (
               <Link href="/services">Services</Link>
             )}
+            <Link href="/mens-health" className="nav-cta">{"Men's Wellness"}</Link>
             <Link href="/about">About</Link>
             <Link href="/contact">Contact</Link>
           </nav>
@@ -135,6 +137,7 @@ export function SiteHeader({ siteName = 'IARM', phone, groups = [], announcement
                 <strong>{siteName}</strong>
                 <button type="button" className="mobile-toggle" style={{ display: 'inline-flex' }} aria-label="Close menu" onClick={() => setDrawer(false)}>×</button>
               </div>
+              <Link className="drawer-main drawer-mw" href="/mens-health" onClick={closeAll}>{"Men's Wellness"}</Link>
               {groups.map((g) => (
                 <div className="drawer-group" key={g.category}>
                   <button type="button" className="drawer-group-btn" aria-expanded={openGroup === g.category} onClick={() => setOpenGroup(openGroup === g.category ? null : g.category)}>
